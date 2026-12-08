@@ -1,0 +1,76 @@
+import { createElement } from 'react'
+import { Platform, Pressable, StyleSheet } from 'react-native'
+
+import type { TIcon } from '@assets/icons'
+import { getIconComponent } from '@assets/icons'
+import { Block } from '@components/ui/primitives/block/block.index'
+import { Colors } from '@theme/colors'
+import type { IconProps } from './icon.type'
+
+const DEFAULT_RIPPLE = { borderless: true, color: 'rgba(0,0,0,0.12)' } as const
+/**
+ * Example:
+ * ```
+ * <Icon
+ *   name='right'
+ *   size={22}
+ *   type='antDesign'
+ * />
+ * ```
+ */
+export function Icon<T extends TIcon>(props: IconProps<T>): React.JSX.Element {
+  const {
+    type,
+    name,
+    color = Colors.black,
+    size,
+    disabledStyle,
+    style,
+    activeOpacity = 0.6,
+    android_ripple,
+    onPress,
+    disabled,
+    ...rest
+  } = props
+
+  const initContainerStyle = StyleSheet.flatten([disabledStyle ?? {}, style])
+
+  const containerStyle = Platform.OS === 'android' ? {} : initContainerStyle
+
+  const innerStyle = Platform.OS === 'android' ? initContainerStyle : {}
+
+  const iconElement = createElement(getIconComponent<T>(type), {
+    color: Colors[color as keyof typeof Colors] ?? color,
+    name,
+    size: size ?? 0
+  })
+
+  if (!onPress) {
+    return (
+      <Block {...rest} overflow='hidden' style={containerStyle}>
+        <Block collapsable={false} overflow='hidden' style={innerStyle}>
+          {iconElement}
+        </Block>
+      </Block>
+    )
+  }
+
+  return (
+    <Pressable
+      {...rest}
+      android_ripple={android_ripple ?? DEFAULT_RIPPLE}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        containerStyle,
+        { overflow: 'hidden' },
+        pressed && { opacity: activeOpacity },
+        disabled && { opacity: 0.5 }
+      ]}
+    >
+      <Block collapsable={false} overflow='hidden' style={innerStyle}>
+        {iconElement}
+      </Block>
+    </Pressable>
+  )
+}

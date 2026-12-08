@@ -1,0 +1,81 @@
+{
+  "expo": {
+    "name": "Expense Tracker",
+    "slug": "expense-tracker",
+    "scheme": "expensetracker",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./src/assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./src/assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f4f1ea"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.expensetracker.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CADisableMinimumFrameDurationOnPhones": true
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/icon-android-foreground.png",
+        "backgroundImage": "./src/assets/icon-android-background.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.expensetracker.app",
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "experiments": {
+      "reactCompiler": true
+    },
+    "plugins": [
+      "./plugins/withGradleJVMHeapSizeIncrease.js",
+      "./plugins/withAndroidManifestPlugin.js",
+      "./plugins/withIosAssetCatalog.js",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          },
+          "ios": {
+            "ccacheEnabled": true
+          }
+        }
+      ],
+      [
+        "expo-asset",
+        {
+          "assets": [
+            "./src/assets/images/ic_avatar.png",
+            "./src/assets/images/ic_empty.png",
+            "./src/assets/images/ic_ribbon.png"
+          ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#f4f1ea",
+          "image": "./src/assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ],
+      "expo-localization",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Expense Tracker uses your location to fill in where an expense happened."
+        }
+      ],
+      "expo-image",
+      "expo-secure-store",
+      "@react-native-community/datetimepicker"
+    ]
+  }
+}

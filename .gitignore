@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+*.log
+.env
+
+# Local configuration and generated files
+.env.*
+!.env.example
+coverage/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

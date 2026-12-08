@@ -1,0 +1,64 @@
+import { EmptyState } from '@components/ui/patterns/empty-state'
+import { Block } from '@components/ui/primitives/block/block.index'
+import { FlashList, type ListRenderItemInfo } from '@shopify/flash-list'
+import type { InfiniteScrollListProps } from './list.type'
+
+const onLoadListener = ({ elapsedTimeInMs }: { elapsedTimeInMs: number }) => {
+  console.info('init load', elapsedTimeInMs)
+}
+
+function FlashListComponent<T>({
+  style,
+  renderItem: propRenderItem,
+  ListEmptyComponent,
+  numColumns,
+  ref,
+  ...rest
+}: InfiniteScrollListProps<T>) {
+  const renderItem = (info: ListRenderItemInfo<T>) =>
+    propRenderItem?.(info) ?? null
+
+  const listEmptyComponent = ListEmptyComponent ?? (
+    <EmptyState
+      description='No data'
+      icon={{ name: 'inbox', size: 40, type: 'feather' }}
+      title='Empty List'
+    />
+  )
+
+  if (style) {
+    return (
+      <Block size={{ height: '100%' }} style={style}>
+        <FlashList
+          {...rest}
+          ListEmptyComponent={listEmptyComponent}
+          numColumns={numColumns}
+          onLoad={onLoadListener}
+          ref={ref}
+          renderItem={renderItem}
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+        />
+      </Block>
+    )
+  }
+
+  return (
+    <FlashList
+      {...rest}
+      ListEmptyComponent={listEmptyComponent}
+      numColumns={numColumns}
+      onLoad={onLoadListener}
+      ref={ref}
+      renderItem={renderItem}
+      showsHorizontalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
+    />
+  )
+}
+
+export function InfiniteScrollList<T>(
+  props: InfiniteScrollListProps<T>
+): React.ReactElement {
+  return <FlashListComponent {...props} />
+}
